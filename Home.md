@@ -6,9 +6,9 @@
 
 [![CodeQL](https://github.com/tfslabs/dda-gui/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/tfslabs/dda-gui/actions/workflows/github-code-scanning/codeql)
 
-Hyper-V DDA GUI provides the Graphical User Interface for deploying Discrete Device Assignment on Hyper-V server.
+Hyper-V DDA GUI provides a graphical user interface for deploying Discrete Device Assignment on a Hyper-V server.
 
-It also handles WMI remote connection, allowing administrator to remotely deployment DDA on server without complex Powershell scripts.
+It also handles WMI remote connections, allowing administrators to deploy DDA on servers without complex PowerShell scripts remotely.
 
 ## Original Contributors
 
@@ -18,6 +18,27 @@ It also handles WMI remote connection, allowing administrator to remotely deploy
 | [anhvlt-2k6](https://github.com/anhvlt-2k6) | Original developer of Hyper-V DDA |
 
 ## Proceeding actions in Discrete Device Assignment
+
+> This procedure is the same as on [Microsoft Docs of planning and preparation](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/deploying-graphics-devices-using-dda). Make sure you follow these steps in order.
+
+### Add a device to a new virtual machine
+
+1. Your target virtual machine is **Stopped**
+2. Configure **Automatic Stop Action** turn off (in Hyper-V Manager or in [PowerShell](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/deploying-graphics-devices-using-dda#configure-the-vm-for-dda))
+3. [Enable Guest Control Cache Type](#change-guest-control-cache-type)
+4. [Configure High MMIO and Low MMIO](#change-mmio-space). Recommended setting for Low MMIO is **3072 MB** and High MMIO is **33280 MB**
+5. [Check if the target device is ready and MMIO Gap is in range of your configuration](#check-for-assignable-devices-important)
+6. [Add device](#add-a-device)
+
+### Remove a device from a virtual machine
+
+1. Your target virtual machine is **Stopped**
+2. [Remove a device from a virtual machine](#remove-a-device)
+
+### Remove all assigned devices (for advanced users)
+
+1. All virtual machines must be **stopped**
+2. [Remove all assigned devices](#remove-all-assigned-devices-for-advanced-users-1)
 
 ## Usage
 
@@ -39,29 +60,29 @@ The main window of Hyper-V DDA GUI gives basic operations:
 
 ![Managing external computers](./img/2.png)
 
-To connect and manage the license of external computers (such as Windows Server Core), you can go to **File > Connect to Another Computer**.
+To connect and manage the licenses of external computers (such as Windows Server Core), go to **File > Connect to Another Computer**.
 
 A small dialog will display to prompt for the target computer. You can go to the computer name, specify the user name, and password.
 
-### Check for Assignable Device (important)
+### Check for Assignable Devices (important)
 
 ![Check for Assignable Device](./img/3.png)
 
 To check which devices are ready for assignment, go to **Hyper-V Service > Check for Assignable Devices** or the button right on the main menu **Check for Assignable Devices**.
 
-Once the dialog appears, click on the button **Check for Devices**, and the app will start checking for assignable devices.
+When the dialog appears, click **Check for Devices** to start scanning for assignable devices.
 
 ### Add a device
 
 > :warning:
 >
-> * Make sure your **selected VM is stopped** and turn off `Automatic Stop Action`
+> * Make sure the selected VM is stopped and that 'Automatic Stop Action' is turned off.
 > * The target device **should be idle, but not disabled**.
-> * Please check if the device is on the list of [Assignable devices](#check-for-assignable-device-important)
+> * Please check if the device is on the list of [Assignable devices](#check-for-assignable-devices-important)
 
 ![Add a device](./img/4.png)
 
-The dialog will be frozen for a moment (to let the app scans for PCI devices), then it will appear a list of PCI devices.
+The dialog will freeze briefly while the app scans for PCI devices; then a list of PCI devices will appear.
 
 ### Remove a device
 
@@ -71,11 +92,11 @@ The dialog will be frozen for a moment (to let the app scans for PCI devices), t
 
 ![Remove a device](./img/5.png)
 
-If you have a device that already mounted into a virtual machine, and want it mount back to the host device, click the button **Remove Device** or **DDA > Remove Device**.
+If a device is already assigned to a virtual machine and you want to return it to the host, click **Remove Device** (or select **DDA > Remove Device**).
 
-### Copy device address or device instance path (For advanced users)
+### Copy device address or device instance path (for advanced users)
 
-If you have a device that already mounted into a virtual machine, and want to copy its instance path (or device address), click the button **Copy Device Address** or **DDA > Copy Device Address**
+If you have a device that is already mounted into a virtual machine, and want to copy its instance path (or device address), click the button **Copy Device Address** or **DDA > Copy Device Address**
 
 ### Change MMIO Space
 
@@ -95,7 +116,7 @@ To change the MMIO space, select a VM, and go to **DDA > Change Memory Space**. 
 >
 > * Make sure selected VM is **Stopped**
 
-To Enable/Disable guest control cache type, select a device, and go to **DDA > Change VM Cache Types**. A diaglog will appear if you want enable this feature for the virtual machine or not.
+To enable or disable the guest-controlled cache type, select a device and choose **DDA > Change VM Cache Types**. A dialog will ask whether you want to enable this feature for the virtual machine.
 
 ![Change Guest Control Cache Type](./img/7.png)
 
@@ -104,14 +125,16 @@ To Enable/Disable guest control cache type, select a device, and go to **DDA > C
 > :warning:
 >
 > * All virtual machines should be stopped.
-> * Once confirmed for all device removal, unassigned (device in pool but no VM attached with it) and assigned devices are removed from Hyper-V PCIP pool, and all mounted into the host.
+> * Once confirmed, both unassigned devices (in the pool with no VM attached) and assigned devices are removed from the Hyper-V PCI pool and remounted to the host.
 
-In case of you having a device that is assigned but it does not appear anywhere in the system, you can try **Remove All Assigned Devices** in the main menu or in **DDA > Remove All Assigned Devices**
+In case you have a device that is assigned but does not appear anywhere in the system, you can try **Remove All Assigned Devices** in the main menu or in **DDA > Remove All Assigned Devices**
 
 ### Check for Hyper-V service status
 
-In **Hyper-V Service > Check Hyper-V Status**, you can view which Hyper-V service are running and not running. From that, you can investigate more about problems on the Hyper-V host.
+In **Hyper-V Service > Check Hyper-V Status**, you can view which Hyper-V services are running and which are not.
 
-## Limitation
+## Limitations
 
-Discrete Device Assignment itself can only be used on Windows Server 2016 and later. Also, since this is the feature exclusively on Windows Server, Windows 10/11 may not be used.
+Discrete Device Assignment (DDA) requires a Hyper-V host running **Windows Server 2016 or later**, and is not supported on Windows 10/11.
+
+Verify that your hardware (PCIe root complex, IOMMU/ACS support, firmware settings, etc.) is compatible before attempting device assignment. For details and up-to-date requirements, see the [Microsoft documentation on deploying devices using Discrete Device Assignment](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-for-deploying-devices-using-discrete-device-assignment).
