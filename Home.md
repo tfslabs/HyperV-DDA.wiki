@@ -12,8 +12,8 @@ It also handles WMI remote connections, allowing administrators to deploy and ma
 
 | Contributor | Description |
 | -- | -- |
-| [shiroinekotfs](https://github.com/shiroinekotfs) | Original developer of Hyper-V DDA |
-| [anhvlt-2k6](https://github.com/anhvlt-2k6) | Original developer of Hyper-V DDA |
+| [shiroinekotfs](https://github.com/shiroinekotfs) | Original developer of Hyper-V DPD |
+| [anhvlt-2k6](https://github.com/anhvlt-2k6) | Original developer of Hyper-V DPD |
 
 ## Proceeding actions in Discrete Device Assignment
 
@@ -133,6 +133,6 @@ In **Hyper-V Global Settings > Check Hyper-V Status**, you can view which Hyper-
 
 ## Limitations
 
-Discrete Device Assignment (DDA) requires a Hyper-V host running **Windows Server 2016 or later**, and is not supported on Windows 10/11. The VM also must run Windows 10 and later. (Other operating systems are not supported).
+Discrete Device Assignment requires a Hyper-V host running **Windows Server 2016 or later**, and is not supported on Windows 10/11. The VM also must run Windows 10 and later. (Other operating systems are not supported).
 
 > More information, view on [Microsoft Learn](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/deploying-graphics-devices-using-dda#prerequisites)
