@@ -2,13 +2,11 @@
 >
 > This tool is still under review **(Phase 1/3)**, and not ready for production environment.
 
-# Hyper-V DDA GUI
+# Hyper-V Discrete Device Assignment and GPU Paravirtualization (Hyper-V DPD)
 
-[![CodeQL](https://github.com/tfslabs/dda-gui/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/tfslabs/dda-gui/actions/workflows/github-code-scanning/codeql)
+Hyper-V Discrete Device Assignment and GPU Paravirtualization provides a graphical user interface for deploying Discrete Device Assignment and GPU-P on a Hyper-V server.
 
-Hyper-V DDA GUI provides a graphical user interface for deploying Discrete Device Assignment on a Hyper-V server.
-
-It also handles WMI remote connections, allowing administrators to deploy DDA on servers without complex PowerShell scripts remotely.
+It also handles WMI remote connections, allowing administrators to deploy and manage without complex PowerShell scripts remotely.
 
 ## Original Contributors
 
@@ -44,9 +42,9 @@ It also handles WMI remote connections, allowing administrators to deploy DDA on
 
 ### Main Window
 
-![Hyper-V DDA GUI Main Window](./img/1.png)
+![Hyper-V DPD Main Window](./img/1.png)
 
-The main window of Hyper-V DDA GUI gives basic operations:
+The main window of Hyper-V DPD gives basic operations:
 
 * The navigation bar includes all tools that administrators need to assign/unassign devices from the host to the VM.
 * The list of Virtual Machines present on the host, and devices that are assigned to each of them.
@@ -56,7 +54,7 @@ The main window of Hyper-V DDA GUI gives basic operations:
 
 > :warning:
 >
-> By default, Hyper-V DDA GUI will automatically connect **locally**, if Hyper-V is enabled on the system. If Hyper-V is not present, you can still manage other computers.
+> By default, Hyper-V DPD will automatically connect **locally**, if Hyper-V is enabled on the system. If Hyper-V is not present, you can still manage other computers.
 
 ![Managing external computers](./img/2.png)
 
@@ -68,7 +66,7 @@ A small dialog will display to prompt for the target computer. You can go to the
 
 ![Check for Assignable Device](./img/3.png)
 
-To check which devices are ready for assignment, go to **Hyper-V Service > Check for Assignable Devices** or the button right on the main menu **Check for Assignable Devices**.
+To check which devices are ready for assignment, go to **Hyper-V Global Settings > Check for Assignable Devices** or the button right on the main menu **Check for Assignable Devices**.
 
 When the dialog appears, click **Check for Devices** to start scanning for assignable devices.
 
@@ -92,11 +90,11 @@ The dialog will freeze briefly while the app scans for PCI devices; then a list 
 
 ![Remove a device](./img/5.png)
 
-If a device is already assigned to a virtual machine and you want to return it to the host, click **Remove Device** (or select **DDA > Remove Device**).
+If a device is already assigned to a virtual machine and you want to return it to the host, click **Remove Device** (or select **Discrete Device Assignment > Remove Device**).
 
 ### Copy device address or device instance path (for advanced users)
 
-If you have a device that is already mounted into a virtual machine, and want to copy its instance path (or device address), click the button **Copy Device Address** or **DDA > Copy Device Address**
+If you have a device that is already mounted into a virtual machine, and want to copy its instance path (or device address), click the button **Copy Device Address** or **Discrete Device Assignment > Copy Device Address**
 
 ### Change MMIO Space
 
@@ -108,7 +106,7 @@ If you have a device that is already mounted into a virtual machine, and want to
 
 ![Change MMIO Space](./img/6.png)
 
-To change the MMIO space, select a VM, and go to **DDA > Change Memory Space**. A dialog will appear for you to enter values.
+To change the MMIO space, select a VM, and go to **Discrete Device Assignment > Change Memory Space**. A dialog will appear for you to enter values.
 
 ### Change Guest Control Cache Type
 
@@ -116,7 +114,7 @@ To change the MMIO space, select a VM, and go to **DDA > Change Memory Space**. 
 >
 > * Make sure selected VM is **Stopped**
 
-To enable or disable the guest-controlled cache type, select a device and choose **DDA > Change VM Cache Types**. A dialog will ask whether you want to enable this feature for the virtual machine.
+To enable or disable the guest-controlled cache type, select a device and choose **Discrete Device Assignment > Change VM Cache Types**. A dialog will ask whether you want to enable this feature for the virtual machine.
 
 ![Change Guest Control Cache Type](./img/7.png)
 
@@ -127,14 +125,14 @@ To enable or disable the guest-controlled cache type, select a device and choose
 > * All virtual machines should be stopped.
 > * Once confirmed, both unassigned devices (in the pool with no VM attached) and assigned devices are removed from the Hyper-V PCI pool and remounted to the host.
 
-In case you have a device that is assigned but does not appear anywhere in the system, you can try **Remove All Assigned Devices** in the main menu or in **DDA > Remove All Assigned Devices**
+In case you have a device that is assigned but does not appear anywhere in the system, you can try **Remove All Assigned Devices** in the main menu or in **Discrete Device Assignment > Remove All Assigned Devices**
 
 ### Check for Hyper-V service status
 
-In **Hyper-V Service > Check Hyper-V Status**, you can view which Hyper-V services are running and which are not.
+In **Hyper-V Global Settings > Check Hyper-V Status**, you can view which Hyper-V services are running and which are not.
 
 ## Limitations
 
-Discrete Device Assignment (DDA) requires a Hyper-V host running **Windows Server 2016 or later**, and is not supported on Windows 10/11.
+Discrete Device Assignment (DDA) requires a Hyper-V host running **Windows Server 2016 or later**, and is not supported on Windows 10/11. The VM also must run Windows 10 and later. (Other operating systems are not supported).
 
-Verify that your hardware (PCIe root complex, IOMMU/ACS support, firmware settings, etc.) is compatible before attempting device assignment. For details and up-to-date requirements, see the [Microsoft documentation on deploying devices using Discrete Device Assignment](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-for-deploying-devices-using-discrete-device-assignment).
+> More information, view on [Microsoft Learn](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/deploying-graphics-devices-using-dda#prerequisites)
