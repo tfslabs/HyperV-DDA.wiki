@@ -1,8 +1,4 @@
-> :warning:
->
-> This tool is still under review **(Phase 1/3)**, and not ready for production environment.
-
-# Hyper-V DPD
+# Hyper-V DDA
 
 Hyper-V Discrete Device Assignment and GPU Paravirtualization provides a graphical user interface for deploying Discrete Device Assignment and GPU-P on a Hyper-V server.
 
@@ -12,8 +8,8 @@ It also handles WMI remote connections, allowing administrators to deploy and ma
 
 | Contributor | Description |
 | -- | -- |
-| [shiroinekotfs](https://github.com/shiroinekotfs) | Original developer of Hyper-V DPD |
-| [anhvlt-2k6](https://github.com/anhvlt-2k6) | Original developer of Hyper-V DPD |
+| [shiroinekotfs](https://github.com/shiroinekotfs) | Original developer of Hyper-V DDA |
+| [anhvlt-2k6](https://github.com/anhvlt-2k6) | Original developer of Hyper-V DDA |
 
 ## Proceeding actions in Discrete Device Assignment
 
@@ -42,9 +38,9 @@ It also handles WMI remote connections, allowing administrators to deploy and ma
 
 ### Main Window
 
-![Hyper-V DPD Main Window](./img/1.png)
+![Hyper-V DDA Main Window](./img/1.png)
 
-The main window of Hyper-V DPD gives basic operations:
+The main window of Hyper-V DDA gives basic operations:
 
 * The navigation bar includes all tools that administrators need to assign/unassign devices from the host to the VM.
 * The list of Virtual Machines present on the host, and devices that are assigned to each of them.
@@ -54,7 +50,7 @@ The main window of Hyper-V DPD gives basic operations:
 
 > :warning:
 >
-> By default, Hyper-V DPD will automatically connect **locally**, if Hyper-V is enabled on the system. If Hyper-V is not present, you can still manage other computers.
+> By default, Hyper-V DDA will automatically connect **locally**, if Hyper-V is enabled on the system. If Hyper-V is not present, you can still manage other computers.
 
 ![Managing external computers](./img/2.png)
 
